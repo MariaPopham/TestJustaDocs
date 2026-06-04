@@ -1,0 +1,277 @@
+<p><strong><u>Physical Performance Data at 69y</u> (March 2017)</strong></p>
+<p>Data cleaning: Adam Moore</p>
+<p>Derived variables and documentation: Adam Moore, Rachel Cooper, Joanna Blodgett</p>
+<h1 id="overview">Overview </h1>
+<p>This document details the derived physical performance variables from the 2015 Home Visit (pp.37-41 on the paper version dated 27/4/15). Study members were asked to undertake four physical performance tests (chair rises, standing balance, short walk and grip strength) during this home visit.</p>
+<p>Each test had its own gating question, to allow nurses to report the reason why study members did not undertake the test (if applicable).</p>
+<p>The physical performance data were recorded on laptops by CAPI (computer assisted personal interviewing) by the nurse, or on a paper form if the laptop was not working. The measurements were also recorded on paper measurement cards by the nurses as a backup (and these were used in the checking and cleaning of the data where completed). Unfortunately it was not possible to assess physical performance in the adapted postal questionnaire of the home visit that was returned by 55 study members who did not receive a nurse home visit.</p>
+<p>Details of the cleaning undertaken are outlined in an accompanying document. In summary, the aim of the cleaning process was to investigate and clean instances where the responses were unexpected (i.e. outside the expected range), blank despite a response being expected, or were inconsistent (i.e. did not agree with the gating). Timing variables had to be reformatted in order to clean and analyse them; several summary, indicator or additional variables were also derived. Details of the derived variables created for use in analyses following on from this cleaning are described below.</p>
+<h1 id="chair-rises">Chair rises</h1>
+<p>During the home visit at age 69, study members were asked by the attending nurse whether they would be willing to perform 10 chair rises. If the study member was willing and able, the test began. If the study member was unwilling, unable for health reasons or unable for other reasons, nurses were asked to record details of the reason in free text, with ICD/OPCS codes then applied where medical reasons were specified.</p>
+<p>If study members were unable or unwilling to do 10 chair rises, they were asked if they would be willing and able to do 5 chair rises instead. If the study member was willing and able, the 5 chair stand test began. For those who were still unwilling or unable, the reason for being unable or unwilling was recorded.</p>
+<p>Once the test began nurses were asked to record the time taken to complete either 10 or 5 chair rises (where a rise involved standing up and sitting back down again) in min:sec:msec (later converted to 100<sup>th</sup> seconds). To allow for the fact that study members may not be able to complete the number of rises expected, after entering the time recorded nurses were asked to confirm whether 10/5 rises had been completed. If not, they were asked to report the number of rises that were completed.</p>
+<p>As part of the cleaning process it was noted that study members assessed by one specific nurse had values outside the expected range (n=101). Despite efforts to resolve this (including further discussions with the nurse), no systematic reason could be identified which could be corrected for and so a decision was taken to exclude results for these study members from analyses.</p>
+<p>There are 7 derived variables in this module: a detailed response variable, a variable indicating the reason study members were unable/unwilling, a detailed health reason variable, chair rise time (hundredths sec), chair rise speeds (in stands/sec and stands/min), and total number of chair rises completed.</p>
+<h2 id="chair-rise-variables">2.1 Chair rise variables </h2>
+<p><strong>CHARSTRESPD15x</strong> – Chair rise response</p>
+<blockquote>
+<p>- 99 = Missing</p>
+<p>- 77 = No home visit</p>
+<p>- 66 = Question not asked in paper home visit</p>
+<p>1 = Completed 10 rises</p>
+<p>2 = Attempted 10, completed fewer</p>
+<p>3 = Attempted 10, unknown number completed</p>
+<p>4 = Completed 5 rises</p>
+<p>5 = Attempted 5, completed fewer</p>
+<p>6 = Timed by outlier nurse</p>
+<p>7 = Unable for health reasons</p>
+<p>8 = Unable other reason</p>
+<p>9 = Unwilling</p>
+<p>10 = Completed but time invalid &lt;5s</p>
+<p>11 = Willing, time missing (reason unknown)</p>
+</blockquote>
+<p><strong>CHARINTRN15x</strong> – Chair rise - reason unable/unwilling</p>
+<p>[Please note that those 4 study members who attempted 5 instead of 10 rises have a reason for unable/unwilling coded in this variable]</p>
+<blockquote>
+<p>- 99 = Missing</p>
+<p>- 77 = No home visit</p>
+<p>- 66 = Question not asked in paper home visit</p>
+<p>1 = Attempted 10 rises</p>
+<p>3 = Refusal</p>
+<p>4 = Unable/difficult to walk/stand</p>
+<p>6 = Lack of/unsuitable chair</p>
+<p>7 = Health reason - see ICD code (CHARINTRH15x)</p>
+<p>96 = Health reason - detail not specified</p>
+<p>97 = Outlier nurse</p>
+<p>98 = Test completed, time invalid</p>
+<p>99 = Willing but time missing</p>
+</blockquote>
+<p><strong>CHARINTRH15x</strong> – Chair rise - Health reason unable (string variable)</p>
+<blockquote>
+<p>ICD-10 code for health reason reported</p>
+<p>Unable/difficult to walk/stand</p>
+<p>Unspecified health reason</p>
+<p>Not applicable (See CHARINTRN15x) [i.e. does not have a health reason]</p>
+</blockquote>
+<h1 id="section"></h1>
+<p><strong>CHARSTND15x</strong> – Number of chair rises completed</p>
+<p>Values are coded as the number of chair rises completed from 1 to 10 or as:</p>
+<blockquote>
+<p>994 = Rises attempted, unknown number completed</p>
+<p>995 = Unable/unwilling</p>
+<p>996 = Outlier nurse</p>
+<p>997 = Test completed, time invalid</p>
+<p>998 = Willing but time missing</p>
+<p>6666 = Question not asked in paper home visit</p>
+<p>7777 = No home visit</p>
+<p>9999 = Missing</p>
+</blockquote>
+<p><strong>CHRST15x</strong> – Chair rise time (hundredth seconds) [please note that number of chair rises varies]</p>
+<p><strong>CHRSTSPDS15x</strong> – Chair rise speed (stands/second)</p>
+<p><strong>CHRSTSPDM15x</strong> – Chair rise speed (stands/minute)</p>
+<p>For all three of the above variables, values are coded as valid times/speeds or as:</p>
+<p>55554 = Unknown number of rises</p>
+<p>55555 = Outlier nurse</p>
+<p>66666 = Question not asked in paper home visit</p>
+<p>77777 = No home visit</p>
+<p>99995 = Unable/unwilling</p>
+<p>99996 = Test completed, time invalid</p>
+<p>99997 = Willing but time missing</p>
+<p>99999 = Missing</p>
+<h1 id="standing-balance">Standing balance </h1>
+<p>During the home visit at age 69, study members were asked by the attending nurse whether they would be willing to perform the standing balance test with eyes open. If the study member was willing and able, the one-legged balance test with eyes open (max 30 seconds) was carried out, with the time recorded in sec:msec (later converted to 100<sup>th</sup> seconds). If the study member was unwilling, unable for health reasons or unable for other reasons, nurses were asked to record the details of the reason in free text, with ICD / OPCS codes applied where medical reasons were specified.</p>
+<p>Study members who successfully undertook the balance test with eyes open were then asked if they were willing to repeat the test with eyes closed. Again, if the study member was willing and able, the one-legged balance test with eyes closed (max 30 seconds) was carried out, with the time recorded in sec:msec (later converted to 100<sup>th</sup> seconds). As for the previous test, if the study member was unwilling, unable for health reasons or unable for other reasons to complete the balance test with eyes closed, nurses were asked to record the reason in free text. Study members who were unable/unwilling to complete the balance test with eyes open or fell over straight away during this test (and achieved a time of 0s) were not asked to complete the eyes closed test and were gated past this part of the module.</p>
+<p>There are 5 derived variables in this module: the detailed response variable, a variable indicating the reason study member were unable/unwilling, a detailed health reason variable, balance times with eyes open and eyes closed.</p>
+<h2 id="standing-balance-variables">3.1 Standing balance variables </h2>
+<p><strong>BALRESPD15x</strong> – Standing balance response</p>
+<blockquote>
+<p>- 99 = Missing</p>
+<p>- 77 = No home visit</p>
+<p>- 66 = Question not asked in paper home visit</p>
+<p>1 = Completed both tests</p>
+<p>2 = Completed Eyes Open test but time=0 so gated past Eyes Closed test</p>
+<p>3 = Completed Eyes Open test, unable Eyes Closed test for health reasons</p>
+<p>4 = Completed Eyes Open test, unable/unwilling Eyes Closed test other reason</p>
+<p>5 = Completed Eyes Open test, missing Eyes Closed test (reason unknown)</p>
+<p>6 = Unable to do either test for health reasons</p>
+<p>7 = Unable to do either test, other reasons</p>
+<p>8 = Unwilling to do either test</p>
+</blockquote>
+<p><strong>BALINTN15X</strong> – Standing balance, reason unable/unwilling</p>
+<p>[Please note that those study members who completed the eyes open test but not the eyes closed test have reasons for being unable/unwilling to undertake the latter test coded in this variable]</p>
+<blockquote>
+<p>- 99 = Missing</p>
+<p>- 77 = No home visit</p>
+<p>- 66 = Question not asked in paper home visit</p>
+<p>1 = Completed both tests</p>
+<p>2 = Completed Eyes Open test but time=0 so gated past Eyes Closed test</p>
+<p>3 = Refusal</p>
+<p>4 = Unable/difficult to walk/stand</p>
+<p>7 = Health reason - see ICD code (BALINTH15x)</p>
+<p>9997 = Did not complete eyes closed, reason unknown</p>
+<p>9998 = Other reason - detail not specified</p>
+<p>9999 = Health reason - detail not specified</p>
+</blockquote>
+<p><strong>BALINTH15X</strong> – Health reason unable to perform the balance tests (string variable)</p>
+<blockquote>
+<p>ICD-10 code for health reason reported</p>
+<p>Unable/difficult to walk/stand</p>
+<p>Unspecified health reason</p>
+<p>Not applicable (See BALINTN15x) [i.e. does not have a health reason]</p>
+<p>Trapped nerve</p>
+</blockquote>
+<p><strong>LEGBP15x</strong> – Standing balance time with eyes open (hundredth seconds)</p>
+<p><strong>LEGBC15x</strong> – Standing balance time with eyes closed (hundredth seconds)</p>
+<p>For both of the above variables, values are coded as valid times or as:</p>
+<blockquote>
+<p>6666 = Question not asked in paper home visit</p>
+<p>7777 = No home visit</p>
+<p>9998 = Unable/unwilling</p>
+<p>9999 = Missing</p>
+</blockquote>
+<h1 id="walking-speed">Walking speed</h1>
+<p>During the home visit at age 69, study members were asked by the attending nurse whether they would be willing to perform the walking test (a short walk at normal pace over 8ft (2.44m) from a standing start). If the study member was willing and able, they were then asked if they were able to walk without another person’s help, if they used a walking aid and what type of walking aid if applicable. If the study member was unwilling, unable for health reasons or unable for other reasons, nurses were asked to record details of the reason in free text, with ICD/OPCS codes then applied where medical reasons were specified.</p>
+<p>Study members who were willing and able to complete the test and could walk without another person’s help were asked to complete the walking test twice (aids were permitted). On both occasions the nurse was asked to record the time taken to complete the short walking course in min:sec:msec (later converted to 100<sup>th</sup> seconds). If the study member only completed the test once, the reason for this was recorded.</p>
+<p>As part of the cleaning process it was noted that study members assessed by one specific nurse had values outside the expected range (n=103). Despite efforts to resolve this no systematic reason could be identified which could be corrected for and so a decision was taken to exclude results for these study members from analyses.</p>
+<p>There are 11 derived variables in this module: a detailed response variable, a variable indicating the reason study members were unable/unwilling, a detailed health reason variable, walking times for both trials, walking speed for both trials, fastest walking speed, average walking speed, whether or not a walking aid was used and the type of walking aid used.</p>
+<h2 id="walking-speed-variables">4.1 Walking speed variables </h2>
+<p><strong>WALKRESPD15x</strong> – Walking time response</p>
+<blockquote>
+<p>- 99 = Missing</p>
+<p>- 77 = No home visit</p>
+<p>- 66 = Question not asked in paper home visit</p>
+<p>1 = Completed at least 1 walk</p>
+<p>2 = Timed by outlier nurse</p>
+<p>3 = Unable for health reasons</p>
+<p>4 = Unable for other reasons</p>
+<p>5 = Unwilling</p>
+</blockquote>
+<p><strong>WALKINTRN15x</strong> – Walking time, reason unable/unwilling</p>
+<blockquote>
+<p>- 99 = Missing</p>
+<p>- 77 = No home visit</p>
+<p>- 66 = Question not asked in paper home visit</p>
+<p>1 = Completed at least 1 walk</p>
+<p>2 = Unable to walk without another person’s help</p>
+<p>3 = Refusal</p>
+<p>4 = Unable/difficult to walk/stand</p>
+<p>6 = Lack of space</p>
+<p>7 = Health reason - see ICD code (WALKNTRH15x)</p>
+<p>96 = Health reason - detail not specified</p>
+<p>97 = Outlier nurse</p>
+</blockquote>
+<p><strong>WALKINTRH15x</strong> – Health reason unable to perform the walking test (string variable)</p>
+<blockquote>
+<p>ICD-10 code for health reason reported</p>
+<p>Unable/difficult to walk/stand</p>
+<p>Unspecified health reason</p>
+<p>Unable to walk without another person’s help</p>
+<p>Not applicable (See WALKINTRN15x) [i.e. does not have a health reason]</p>
+</blockquote>
+<p><strong>WALKT115X</strong> – Walking time - trial 1 (hundredths second)</p>
+<p><strong>WALKT215X</strong> – Walking time - trial 2 (hundredths second)</p>
+<p><strong>WALKSP115X</strong> – Walking speed - trial 1 (metres/second)</p>
+<p><strong>WALKSP215X</strong> – Walking speed - trial 2 (metres/second)</p>
+<p><strong>WALKSPMAX15X</strong> – Walking speed - fastest of 2 trials (metres/second)</p>
+<p><strong>WALKSPAV15X</strong> – Walking speed - average of 2 trials (metres/second)</p>
+<p>For all six of the above variables, values are coded as valid times or as:</p>
+<blockquote>
+<p>6666 = Question not asked in paper home visit</p>
+<p>7777 = No home visit</p>
+<p>9997 = Outlier nurse</p>
+<p>9998 = Unable/unwilling</p>
+<p>9999 = Missing</p>
+</blockquote>
+<p><strong>WAID15x</strong> – Used walking aid for walking test</p>
+<blockquote>
+<p>0 = No</p>
+<p>1 = Yes</p>
+<p>9 = Completed walking test, unknown if walking aid used</p>
+<p>6666 = Question not asked in paper home visit</p>
+<p>7777 = No home visit</p>
+<p>9997 = Outlier nurse</p>
+<p>9998 = Unable/unwilling</p>
+<p>9999 = Missing</p>
+</blockquote>
+<p><strong>WATYP15x</strong> – Type of walking aid used for walking test</p>
+<blockquote>
+<p>0 = Did not use walking aid</p>
+<p>1 = Walking stick</p>
+<p>2 = Walking frame</p>
+<p>3 = Crutch/crutches</p>
+<p>4 = Mobility scooter (assumed not used during the test based on comments made)</p>
+<p>9 = Completed walking test, walking aid use unknown</p>
+<p>6666 = Question not asked in paper home visit</p>
+<p>7777 = No home visit</p>
+<p>9997 = Outlier nurse</p>
+<p>9998 = Unable/unwilling</p>
+<p>9999 = Missing</p>
+</blockquote>
+<h1 id="grip-strength">Grip strength</h1>
+<p>During the home visit at age 69, study members were asked by the attending nurse whether they would be willing to perform the hand grip strength test. If the study member was willing and able, they were then asked if they had use of both hands and which hand was their dominant hand. If the study member was unwilling, unable for health reasons or unable for other reasons, nurses were asked to record details of the reason in free text, with ICD/OPCS codes then applied where medical reasons were specified.</p>
+<p>Study members were asked to complete the test (using a Jamar electronic dynamometer in a seated position, with the arm to be tested resting on the arm of the chair) four times in the order: left hand, right hand, left hand, right hand with nurses recording each measure in kg to 1 decimal place. If study members only had use of one hand they were asked to complete the test in just the one able hand.</p>
+<p>There are 10 derived variables in this module: a detailed response variable, a variable indicating the reason study members were unable/unwilling, a detailed health reason variable, a variable indicating the number of grip strength measures missing, grip strength for each of the four trials, maximum grip strength score and a variable indicating dominant hand.</p>
+<h2 id="grip-strength-variables">5.1 Grip strength variables </h2>
+<p><strong>GRPRESPD15x</strong> – Grip strength response</p>
+<blockquote>
+<p>- 99 = Missing</p>
+<p>- 77 = No home visit</p>
+<p>- 66 = Question not asked in paper home visit</p>
+<p>1 = Completed at least 1 test</p>
+<p>2 = Unable for health reasons</p>
+<p>3 = Unable for other reasons</p>
+<p>4 = Unwilling</p>
+</blockquote>
+<p><strong>GRPINTRN15x</strong> – Grip strength response, detailed reason unable/unwilling</p>
+<blockquote>
+<p>- 99 = Missing</p>
+<p>- 77 = No home visit</p>
+<p>- 66 = Question not asked in paper home visit</p>
+<p>1 = Completed at least 1 test</p>
+<p>2 = Machine broken</p>
+<p>3 = Lack of dynamometer/chair with arms</p>
+<p>4 = Refusal</p>
+<p>5 = Weakness</p>
+<p>6 = Pain</p>
+<p>7 = Health reason - see ICD code (GRPINTRH15x)</p>
+<p>97 = Other reason - detail not specified</p>
+</blockquote>
+<p><strong>GRPINTRH15x</strong> – Health reason unable to perform grip strength test (string variable)</p>
+<blockquote>
+<p>ICD-10 code for health reason reported</p>
+<p>Pain</p>
+<p>Weakness</p>
+<p>Not applicable (See GRPINTRN15x) [i.e. does not have a health reason]</p>
+</blockquote>
+<p><strong>GRIPMISS15x</strong> – Number of grip strength measures missing</p>
+<blockquote>
+<p>0 to 3 = Number of missing grip strength measures</p>
+<p>55 = Unable/unwilling</p>
+<p>66 = Question not asked in paper home visit</p>
+<p>77 = No home visit</p>
+<p>99 = Missing</p>
+</blockquote>
+<p><strong>GRIPL115x</strong> – Grip strength (kg), first left hand attempt</p>
+<p><strong>GRIPL215x</strong> – Grip strength (kg), second left hand attempt</p>
+<p><strong>GRIPR115x</strong> – Grip strength (kg), first right hand attempt</p>
+<p><strong>GRIPR215x</strong> – Grip strength (kg), second right hand attempt</p>
+<p><strong>GRIPMAX15x</strong> – Grip strength (kg), maximum score achieved</p>
+<p>For all five of the above variables, values are coded as valid times or as:</p>
+<blockquote>
+<p>666.0 = Question not asked in paper home visit</p>
+<p>777.0 = No home visit</p>
+<p>888.0 = Unable/unwilling</p>
+<p>994.0 = Unable to use this hand</p>
+<p>998.0 = Missing this value</p>
+<p>999.0 = Missing</p>
+</blockquote>
+<p><strong>HNLR15x</strong> – Dominant hand</p>
+<blockquote>
+<p>- 99 = Missing</p>
+<p>- 77 = No home visit</p>
+<p>- 66 = Question not asked in paper home visit</p>
+<p>- 55 = Unable/unwilling</p>
+<p>1 = Right</p>
+<p>2 = Left</p>
+<p>9 = Unknown</p>
+</blockquote>

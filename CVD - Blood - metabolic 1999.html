@@ -1,0 +1,277 @@
+<p><strong>CVD – Bloods - metabolic 1999</strong></p>
+<p>The metabolic syndrome and its components were defined using cut points recommended by ATPIII8 (2001). We modified the ATPIII8 definition to include glycated haemoglobin (HbA1c) instead of fasting plasma glucose, data for which were unavailable. Participants were classified as having the metabolic syndrome if they met <strong>any 3</strong> of the following criteria: </p>
+<p>1) Waist circumference &gt; 102 cm for men or &gt; 88 cm for women,</p>
+<p>2) Triglyceride level ≥ 1.7 mmol/L (150 mg/dL),</p>
+<p>Since the triglyceride level was measured using non-fasting blood, we additionally defined another threshold - in the top gender-specific quarter of the distribution (≥ 3.0 mmol/L for men and ≥ 2.2 for women).</p>
+<p>3) HDL cholesterol level &lt; 1.036 mmol/L for men or &lt;1.295 mmol/L for women,</p>
+<p>4) Blood pressure level: either SBP ≥ 130 or DBP ≥ 85 mm Hg. Participants using antihypertensive medications were considered as meeting high blood pressure.</p>
+<p>5) HbA1c level in the top gender-specific quarter of the distribution (&gt; 5.8% among both men and women). Participants using medications for diabetes were considered as meeting HbA1c criteria.</p>
+<p><strong>DIABMS</strong></p>
+<p>Purpose : Diabetes status at age <strong>53yrs</strong> (recoded for metabolic syndrome)</p>
+<p>Year : 1999</p>
+<p><strong>1. Definition</strong></p>
+<p>0 No (including those with gestational diabetes)</p>
+<p>1 Yes (except those with gestational diabetes)</p>
+<p>999 Missing</p>
+<p><strong>2. Specification</strong></p>
+<p>COMPUTE DIABMS=999.</p>
+<p>DO IF (DIABTY = 1) OR (DIABTY = 2) OR (DIABTY = 4) OR (DIABTY = 5) OR (DIABTY = 6).</p>
+<p>COMPUTE DIABMS=1.</p>
+<p>ELSE IF (DIABTY = 3) OR (DIABTY = 88).</p>
+<p>COMPUTE DIABMS=0.</p>
+<p>ELSE IF (DIABTY = 99).</p>
+<p>COMPUTE DIABMS=999.</p>
+<p><strong>WCBIN99</strong></p>
+<p>Purpose : High waist circumference at age <strong>53yrs</strong></p>
+<p>Year : 1999</p>
+<p><strong>1. Definition</strong></p>
+<p>0 No</p>
+<p>1 Yes</p>
+<p>999 Missing</p>
+<p><strong>2. Specification</strong></p>
+<p>RECODE ABC (ELSE=COPY) INTO ABCC.</p>
+<p>RECODE ABCC (SYSMIS=988).</p>
+<p>IF (ABC = .0) ABCC=988.</p>
+<p>IF (ABC = .9) ABCC=988.</p>
+<p>IF (ABC = 999.9) ABCC=988.</p>
+<p>RECODE HIPC (ELSE=COPY) INTO HIPCC.</p>
+<p>RECODE HIPCC (SYSMIS=988).</p>
+<p>IF (HIPC = .0) HIPCC=988.</p>
+<p>IF (HIPC = 999.0) HIPCC=988.</p>
+<p>IF (HIPC = 999.9) HIPCC=988.</p>
+<p>DO IF Q99A=0.</p>
+<p>COMPUTE ABCC=999.</p>
+<p>COMPUTE HIPCC=999.</p>
+<p>END IF.</p>
+<p>COMPUTE ABCC99=ABCC.</p>
+<p>RECODE ABCC99 (988=SYSMIS)(999=SYSMIS).</p>
+<p>DO IF (SEX=1) AND (ABCC99 LE 102).</p>
+<p>COMPUTE WCBIN99=0.</p>
+<p>ELSE IF (SEX=1) AND (ABCC99 GT 102).</p>
+<p>COMPUTE WCBIN99=1.</p>
+<p>END IF.</p>
+<p>DO IF (SEX=2) AND (ABCC99 LE 88).</p>
+<p>COMPUTE WCBIN99=0.</p>
+<p>ELSE IF (SEX=2) AND (ABCC99 GT 88).</p>
+<p>COMPUTE WCBIN99=1.</p>
+<p>END IF.</p>
+<p>RECODE WCBIN99 (SYSMIS=999).</p>
+<p><strong>SHYP992M</strong></p>
+<p>Purpose : High systolic blood pressure at age <strong>53yrs</strong></p>
+<p>Year : 1999</p>
+<p><strong>1. Definition</strong></p>
+<p>0 No (&lt;130mmHg and no hypertensive medication use)</p>
+<p>1 Yes (<strong>≥</strong>130mmHg and no hypertensive medication use)</p>
+<p>999 Missing</p>
+<p><strong>2. Specification</strong></p>
+<p>DO IF (B02299A=0) AND (B02499A=0) AND (B02599A=0) AND (B026299A=0).</p>
+<p>COMPUTE MEDBP99=0.</p>
+<p>ELSE IF (B02299A=1) OR (B02499A=1) OR (B02599A=1) OR (B026299A=1).</p>
+<p>COMPUTE MEDBP99=1.</p>
+<p>END IF.</p>
+<p>RECODE SBP992 (9999=SYSMIS).</p>
+<p>RECODE DBP992 (9999=SYSMIS).</p>
+<p>DO IF (SBP992 LT 130) AND (MEDBP99=0).</p>
+<p>COMPUTE SHYP992M=0.</p>
+<p>ELSE IF (SBP992 GE 130) OR (MEDBP99=1).</p>
+<p>COMPUTE SHYP992M=1.</p>
+<p>END IF.</p>
+<p>RECODE SHYP992M (SYSMIS=999).</p>
+<p><strong>DHYP992M</strong></p>
+<p>Purpose : High diastolic blood pressure at age <strong>53yrs</strong></p>
+<p>Year : 1999</p>
+<p><strong>1. Definition</strong></p>
+<p>0 No (&lt;85 mmHg and no hypertensive medication use)</p>
+<p>1 Yes (<strong>≥</strong>85mmHg and no hypertensive medication use)</p>
+<p>999 Missing</p>
+<p><strong>2. Specification</strong></p>
+<p>DO IF (DBP992 LT 85) AND (MEDBP99=0).</p>
+<p>COMPUTE DHYP992M=0.</p>
+<p>ELSE IF (DBP992 GE 85) OR (MEDBP99=1).</p>
+<p>COMPUTE DHYP992M=1.</p>
+<p>END IF.</p>
+<p>RECODE DHYP992M (SYSMIS=999).</p>
+<p><strong>HYP992M</strong></p>
+<p>Purpose : Hypertension or antihypertensive medication at age <strong>53yrs</strong></p>
+<p>Year : 1999</p>
+<p><strong>1. Definition</strong></p>
+<p>0 No</p>
+<p>1 Yes</p>
+<p>999 Missing</p>
+<p><strong>2. Specification</strong></p>
+<p>DO IF (SHYP992M EQ 1 OR DHYP992M EQ 1).</p>
+<p>COMPUTE HYP992M=1.</p>
+<p>ELSE IF (SHYP992M EQ 0 AND DHYP992M EQ 0).</p>
+<p>COMPUTE HYP992M=0.</p>
+<p>END IF.</p>
+<p>RECODE HYP992M (SYSMIS=999).</p>
+<p><strong>HBABIN99</strong></p>
+<p>Purpose : High level of glycated haemoglobin (using quartile as cut-off) at age <strong>53yrs</strong></p>
+<p>Year : 1999</p>
+<p><strong>1. Definition</strong></p>
+<p>0 No (≤ 5.8%)</p>
+<p>1 Yes (&gt;5.8%)</p>
+<p>999 Missing</p>
+<p><strong>2. Specification</strong></p>
+<p>COMPUTE HBA99NT=HBA99N.</p>
+<p>RECODE HBA99NT (77=SYSMIS) (98=SYSMIS) (99=SYSMIS).</p>
+<p>RECODE HBA99NT (LO THRU 5.800=0) (5.800 THRU HI=1) INTO HBABIN99.</p>
+<p>RECODE HBABIN99 (SYSMIS=999).</p>
+<p><strong>HBABIN99M</strong></p>
+<p>Purpose : High level of glycated haemoglobin (using quartile as cut-off) or medication for diabetes at age <strong>53yrs</strong></p>
+<p>Year : 1999</p>
+<p><strong>1. Definition</strong></p>
+<p>0 No (≤ 5.8% and no medication for diabetes)</p>
+<p>1 Yes (&gt;5.8% or medication for diabetes)</p>
+<p>999 Missing</p>
+<p><strong>2. Specification</strong></p>
+<p>DO IF (HBABIN99 EQ 0) AND (B06199A=0).</p>
+<p>COMPUTE HBABIN99M=0.</p>
+<p>ELSE IF (HBABIN99 EQ 1) OR (B06199A=1).</p>
+<p>COMPUTE HBABIN99M=1.</p>
+<p>END IF.</p>
+<p>RECODE HBABIN99M (SYSMIS=999).</p>
+<p><strong>HDLBIN99</strong></p>
+<p>Purpose : Low level of high density lipoprotein at age <strong>53yrs</strong></p>
+<p>Year : 1999</p>
+<p><strong>1. Definition</strong></p>
+<p>0 No</p>
+<p>1 Yes</p>
+<p>999 Missing</p>
+<p><strong>2. Specification</strong></p>
+<p>COMPUTE HDL99NT=HDL99N.</p>
+<p>RECODE HDL99NT (77=SYSMIS) (98=SYSMIS) (99=SYSMIS).</p>
+<p>DO IF (SEX=1) AND (HDL99NT GE 1.036).</p>
+<p>COMPUTE HDLBIN99=0.</p>
+<p>ELSE IF (SEX=1) AND (HDL99NT LT 1.036).</p>
+<p>COMPUTE HDLBIN99=1.</p>
+<p>END IF.</p>
+<p>DO IF (SEX=2) AND (HDL99NT GE 1.295).</p>
+<p>COMPUTE HDLBIN99=0.</p>
+<p>ELSE IF (SEX=2) AND (HDL99NT LT 1.295).</p>
+<p>COMPUTE HDLBIN99=1.</p>
+<p>END IF.</p>
+<p>RECODE HDLBIN99 (SYSMIS=999).</p>
+<p><strong>TRIGBIN99</strong></p>
+<p>Purpose : High level of triglyceride at age <strong>53yrs</strong> using ATPIII criteria</p>
+<p>Year : 1999</p>
+<p><strong>1. Definition</strong></p>
+<p>0 No</p>
+<p>1 Yes</p>
+<p>999 Missing</p>
+<p><strong>2. Specification</strong></p>
+<p>** Using <strong>1.7 mmol/L</strong> as a cut-off (according ATPIII)</p>
+<p>COMPUTE TRIG99NT=TRIG99N.</p>
+<p>RECODE TRIG99NT (77=SYSMIS) (98=SYSMIS) (99=SYSMIS).</p>
+<p>DO IF (TRIG99NT LT 1.7).</p>
+<p>COMPUTE TRIGBIN99=0.</p>
+<p>ELSE IF (TRIG99NT GE 1.7).</p>
+<p>COMPUTE TRIGBIN99=1.</p>
+<p>END IF.</p>
+<p>RECODE TRIGBIN99 (SYSMIS=999).</p>
+<p><strong>TRIGBIN99X</strong></p>
+<p>Purpose : High level of triglyceride at age <strong>53yrs</strong> using quartile as a cut-off</p>
+<p>Year : 1999</p>
+<p><strong>1. Definition</strong></p>
+<p>0 No</p>
+<p>1 Yes</p>
+<p>999 Missing</p>
+<p><strong>2. Specification</strong></p>
+<p>**Using <strong>2.6 mmol/L</strong> as a cut-off (quartile)</p>
+<p>DO IF (SEX=1) AND (TRIG99NT LT 3.0).</p>
+<p>COMPUTE TRIGBIN99X=0.</p>
+<p>ELSE IF (TRIG99NT GE 3.0).</p>
+<p>COMPUTE TRIGBIN99X=1.</p>
+<p>END IF.</p>
+<p>DO IF (SEX=2) AND (TRIG99NT LT 2.2).</p>
+<p>COMPUTE TRIGBIN99X=0.</p>
+<p>ELSE IF (TRIG99NT GE 2.2).</p>
+<p>COMPUTE TRIGBIN99X=1.</p>
+<p>END IF.</p>
+<p>RECODE TRIGBIN99X (SYSMIS=999).</p>
+<p><strong>MSSCORE99</strong></p>
+<p>Purpose : Number of metabolic syndrome symptoms at age <strong>53yrs</strong></p>
+<p>Year : 1999</p>
+<p><strong>1. Definition</strong></p>
+<p>0 None</p>
+<p>1-5 Valid score</p>
+<p>999 Missing</p>
+<p><strong>2. Specification</strong></p>
+<p>**Using high level of triglycerides as defined by ATPIII (&gt;=1.7mmol/L)</p>
+<p>RECODE WCBIN99 HYP992M HBABIN99M HDLBIN99 TRIGBIN99 (999=SYSMIS).</p>
+<p>COMPUTE MSSCORE99 = WCBIN99+HYP992M+HBABIN99M+HDLBIN99+TRIGBIN99.</p>
+<p><strong>MSSCORE99X</strong></p>
+<p>Purpose : Number of metabolic syndrome symptoms at age <strong>53yrs</strong> (with <strong>TRIGBIN99X</strong> )</p>
+<p>Year : 1999</p>
+<p><strong>1. Definition</strong></p>
+<p>0 None</p>
+<p>1-5 Valid score</p>
+<p>999 Missing</p>
+<p><strong>2. Specification</strong></p>
+<p>**Using high level of triglycerides as defined by us with quartile as a cu-off(&gt;=2.6mmol/L)</p>
+<p>RECODE WCBIN99 HYP992M HBABIN99M HDLBIN99 TRIGBIN99X (999=SYSMIS).</p>
+<p>COMPUTE MSSCORE99X = WCBIN99+HYP992M+HBABIN99M+HDLBIN99+TRIGBIN99X.</p>
+<p><strong>METABOL99</strong></p>
+<p>Purpose : Metabolic syndrome at age <strong>53yrs</strong></p>
+<p>Year : 1999</p>
+<p><strong>1. Definition</strong></p>
+<p>0 No (&lt;3 symptoms presented)</p>
+<p>1 Yes (≥3 symptoms presented)</p>
+<p>999 Missing</p>
+<p><strong>2. Specification</strong></p>
+<p>**Using high level of triglycerides as defined by ATPIII (&gt;=1.7mmol/L)</p>
+<p>DO IF (MSSCORE99 GE 3).</p>
+<p>COMPUTE METABOL99=1.</p>
+<p>ELSE IF (MSSCORE99 LT 3).</p>
+<p>COMPUTE METABOL99=0.</p>
+<p>END IF.</p>
+<p>RECODE MSSCORE99 METABOL99 (SYSMIS=999).</p>
+<p><strong>METABOL99X</strong></p>
+<p>Purpose : Metabolic syndrome at age <strong>53yrs</strong> (with <strong>TRIGBIN99X</strong> instead of <strong>TRIGBIN99</strong>)</p>
+<p>Year : 1999</p>
+<p><strong>1. Definition</strong></p>
+<p>0 No (&lt;3 symptoms presented)</p>
+<p>1 Yes (≥3 symptoms presented)</p>
+<p>999 Missing</p>
+<p><strong>2. Specification</strong></p>
+<p>**Using high level of triglycerides as defined by us with quartile as a cu-off(&gt;=2.6mmol/L)</p>
+<p>DO IF (MSSCORE99X GE 3).</p>
+<p>COMPUTE METABOL99X=1.</p>
+<p>ELSE IF (MSSCORE99X LT 3).</p>
+<p>COMPUTE METABOL99X=0.</p>
+<p>END IF.</p>
+<p>RECODE MSSCORE99X METABOL99X (SYSMIS=999).</p>
+<p>Raw variables and variables derived previously</p>
+<p>SBP992 – systolic blood pressure at age 53;</p>
+<p>DBP992 – diastolic blood pressure at age 53;</p>
+<p>Missing for all reasons is coded to 9999 for all variables.</p>
+<p>These are second measures of the blood pressure: All are in mmHg.</p>
+<p>HBA99N – glycated haemoglobin (%) at age 53;</p>
+<p>CHOL99N – total cholesterol (mmol/l) at age 53;</p>
+<p>TRIG99N – triglycerides (mmol/l) at age 53;</p>
+<p>HDL99N – high density lipoprotein cholesterol (mmol/l) at age 53; Note: HDL values of 8 are excluded;</p>
+<p>LDL99N – low density lipoprotein cholesterol (mmol/l) at age 53;</p>
+<p>Missing values are then 77 (no blood taken?), 98 (different missing data), 99 (no interview)</p>
+<p>ABC – abdominal (waist) circumference (cm) at age 53;</p>
+<p>HIPC – hips circumference (cm) at age 53, cm</p>
+<p>These original variables were recoded to ABC99C and HIPC99C with missing: 999 (no interview, based on Q99A answer) and 988 (different missing data). These variables are kept together in the data file.</p>
+<p>Q99A – whether the Survey member was interviewed in 1999: 0=no, 1=yes</p>
+<p>BMI99U – BMI (body mass index) in 1999 in kg/(m2);</p>
+<p>B02299A, B02499A, B02599A, B026299A – antihypertensive medication: diuretics, beta blockers, RA system drugs+others, calcium channel blockers, correspondingly;</p>
+<p>B06199A – medication for diabetes;</p>
+<p>B212099A – medication for dislipidemia.</p>
+<p>DIABTY - Type of diabetes</p>
+<p>1=Type 1 - diagnosed younger age (28 or less in this group) and on insulin since diagnosis</p>
+<p>2=Type 2 - diagnosed at older age (30 or more in this group) and only ever on diet or OHA, or insulin added more than 2 years after diagnosis</p>
+<p>3=GDM- diagnosed in pregnancy and no further record of treatment for diabetes</p>
+<p>4=Unknown type</p>
+<p>5=Unsure ? type 1 / type 2 – see notes in document: males_and_females_diagnosed_by_1999</p>
+<p>6=Unsure ? type 2 / type 1 – see notes in document: males_and_females_diagnosed_by_1999</p>
+<p>88 =No diabetes</p>
+<p>99=Missing</p>
+<p>MEDBP99 – antihypertensive medication use at age 53</p>
+<p>0 = no antihypertensive medication use</p>
+<p>1 = antihypertensive medication use</p>
+<p>999 = missing</p>
+<p>WHR99 – waist-hip ratio at age 53 (can be useful for WHO metabolic syndrome definition)</p>
+<p>999 = missing</p>

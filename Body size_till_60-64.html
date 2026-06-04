@@ -1,0 +1,56 @@
+<p><strong>Anthropometry – till 60-64 years</strong></p>
+<p><strong>Body Size – Height, weight and BMI</strong></p>
+<p>Heights and weights were measured at 2, 4, 6, 7, 11, 15, 36, 43, 53 and 60-64 years. They were self-reported at 20 and 26 years. The recommended variables have been cleaned (up until age 26 years by Stark et al 1981) [Stark, O., Atkins, E., Wolff, O.H., and Douglas, J.W.B. (1981) A longitudinal study of obesity in the National Survey of Health and Development. <em>British Medical Journal</em>, 283, 13-17<em>.</em>] Stark, O., Atkins, E., Wolff, O.H., and Douglas, J.W.B. (1981) A longitudinal study of obesity in the National Survey of Health and Development. British Medical Journal, 283, 13-17. and converted to metric units where necessary. Body mass index (BMI) was calculated as weight (kg)/height<sup>2</sup>(m) at each age.</p>
+<p>At ages 36, 43, 53 and 60-64 years weight was measured to the nearest 0.1 kg with participants wearing light indoor clothing and no shoes. Height was measured to the nearest 0.5 cm, using a portable stadiometer with participants standing without shoes and with heels against the wall as tall as possible with the head in the Frankfort plane.</p>
+<p>At ages 2, 4, 6, 7, 11, 15 years weight was measured to the nearest quarter of a pound and height was measured to the nearest inch. Measurements were taken by school doctors or nurses with children only wearing their underclothes. Due to these measurements taking up to a year to collect, date of measurement (in months) for all but age 2 years are also recorded.</p>
+<p>At 20 and 26 height and weight were self-reported in feet and inches and stones and pounds respectively.</p>
+<p>Birth weight (to the nearest quarter of a pound) was extracted from birth records within a few weeks of delivery. Birth weight has been converted to kgs.</p>
+<p>Relative measures are also available. Childhood relative weights were calculated based on the exact date of measurement and sex. They are derived such that relative weight is independent of height (see Cole TJ. A method for assessing age-standardised weight-for-height in children seen cross-sectionally. Ann Hum Biol 1979; 6:249-268</p>
+<p>Other body size variables available include waist and hip circumference (including derived waist to hip ratio), chest and expanded chest circumference, sitting height and parental height and weight.</p>
+<p><strong>HTyyU</strong></p>
+<p>Purpose : Standing Height of survey member in 19<strong>yy</strong>/20<strong>yy</strong> in cm</p>
+<p>Year : (<strong>yy</strong>) 1948, 1950, 1952, 1953, 1957, 1961, 1966, 1972, 1982, 1989, 1999, 2006-10 (09)</p>
+<p><strong>1. Definition</strong></p>
+<p>Real plus following Missing Values</p>
+<p>7777 No interview/questionnaire</p>
+<p>9997 Discarded in checking</p>
+<p>9998 Refused to be measured</p>
+<p>9999 interview but missing data</p>
+<p><strong>2. Specification</strong></p>
+<p>COMPUTE HT48U=MH48/10</p>
+<p>*variable MH48 recorded in mm</p>
+<p><strong>WTyyU</strong></p>
+<p>Purpose : Weight of survey member in 19<strong>yy</strong>/20<strong>yy</strong> in kg</p>
+<p>Year : (<strong>yy</strong>) 1948, 1950, 1952, 1953, 1957, 1961, 1966, 1972, 1982, 1989, 1999, 2006-10 (09)</p>
+<p><strong>1. Definition</strong></p>
+<p>Real plus following Missing Values</p>
+<p>7777 No interview/questionnaire</p>
+<p>9997 Discarded in checking</p>
+<p>9999 interview but missing data</p>
+<p><strong>2. Specification</strong></p>
+<p>COMPUTE WT48U=MW48/10</p>
+<p>* variable MW48 recorded in (Kg x 10 units)</p>
+<p><strong>BMIyyU</strong></p>
+<p>Purpose : BMI of survey member in 19<strong>yy</strong>/20<strong>yy</strong> in kg/(m2)</p>
+<p>Year : (<strong>yy</strong>) 1948, 1950, 1952, 1953, 1957, 1961, 1966, 1972, 1982, 1989, 1999, 2006-10 (09)</p>
+<p><strong>1. Definition</strong></p>
+<p>Real plus following Missing Values</p>
+<p>7777 No interview/questionnaire</p>
+<p>9999 interview but missing data</p>
+<p><strong>2. Specification</strong></p>
+<p>COMPUTE BMI48U=(WT48U)/(HT48U/100)**2</p>
+<p>*Using derived Weight (kg) and Height (cm) variables</p>
+<p>BMI=Weight in Kg/Height in m2</p>
+<p><strong>MBWTU</strong></p>
+<p>Purpose : Birth Weight in Metric unit gms</p>
+<p>Year : 1946</p>
+<p><strong>1. Definition</strong></p>
+<p>Real plus following Missing Values</p>
+<p>9999 interview but missing data</p>
+<p><strong>2. Specification</strong></p>
+<p>The original variable was recorded in pounds and ounces. Codes 0-4 were used to code the weights of large babies. Weights were coded to the nearest quarter pound as follows. 0=10 lbs; 1=10.25 lbs; 3=10.75 lbs; 4=All weights over 11 lbs.</p>
+<p>The conversion calculation used was:</p>
+<p>RECODE BWT46 (convert) into MBWT</p>
+<p>Recode MBWT (0=10.0) (1=10.25) (2=10.50) (3=10.75) (4=11.00) (13=1.75) (21=2.25) …. (93=9.75) INTO MBWT.</p>
+<p>COMPUTE MBWT=RND(MBWT/2.2*1000)</p>
+<p>IF (BWT46=’--‘) MBWT=9999.</p>

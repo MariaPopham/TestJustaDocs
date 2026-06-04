@@ -1,0 +1,33 @@
+<p><strong><u>Derived library – Waist and hip circumference </u></strong></p>
+<p>Waist and hip circumference were measured twice at age 43 (ABC189, ABC289; HIPC189, HIPC289) and once at age 53 (ABC99, HIPC99). Waist to hip ratio has been calculated at ages 43 (WHR89 – calculated from ABC189 and HIP189) and 53 years (WHR99 – calculated from ABC99 and HIPC99).</p>
+<p>Some erroneous outliers were found in WHR99 where Waist-Hip ratios of 1 or lower were present. On further inspection it appears the ratio was calculated using missing values. This accounts for just 4 values.</p>
+<p><strong>ABC99C</strong></p>
+<p>Purpose : Abdominal (waist) circumference (cm) at age 53y</p>
+<p>Year : 1999</p>
+<p><strong>1. Definition</strong></p>
+<p>Real plus following Missing Values</p>
+<p>988.00 Different missing data</p>
+<p>999.00 No interview</p>
+<p><strong>2. Specification</strong></p>
+<p>VALUE LABELS ABC 0.0 'Missing' 0.9 'Missing' 999.9 'Missing'.</p>
+<p><strong>HIPC99</strong></p>
+<p>Purpose : Hips circumference (cm) at age 53y'</p>
+<p>Year : 1999</p>
+<p><strong>1. Definition</strong></p>
+<p>Real plus following Missing Values</p>
+<p>988.00 Different missing data</p>
+<p>999.00 No interview</p>
+<p><strong>2. Specification</strong></p>
+<p>VALUE LABELS HIPC 0.0 'Missing' 999.0 'Missing' 999.9 'Missing'.</p>
+<p><strong>WHR99</strong></p>
+<p>Purpose : Waist-Hips ratio</p>
+<p>Year : 1999</p>
+<p><strong>1. Definition</strong></p>
+<p>Real plus following Missing Values</p>
+<p>988.00 Different missing data</p>
+<p>999.00 No interview</p>
+<p><strong>2. Specification</strong></p>
+<p>***Coding for Waist circumference</p>
+<p>COMPUTE WHR99=ABCC99/HIPCC99.</p>
+<p>RECODE WHR99 (SYSMIS=999).</p>
+<p><strong>__________________________________________________________________________________________</strong></p>

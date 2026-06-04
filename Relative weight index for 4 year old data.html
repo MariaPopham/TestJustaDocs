@@ -1,0 +1,12 @@
+<p><u>Relative weight index for 4 year old data</u> - derived by Rebecca 22/10/99</p>
+<p>This is how I derived relative weight at age 4 years (following the method outlined by Tim Cole). This method was also used for the other relative weights.</p>
+<p>Derived as follows:</p>
+<ol type="1">
+<li><p>Use weighted data separately for men and women to obtain the median height and weight.</p></li>
+<li><p>Regress ln(weight/median weight) on ln(height/median height), where ln is the natural logarithm, to obtain regression coefficient for height on weight - call this coefficient b. Again separate analyses were carried out for men and women, so a different b is obtained for each sex.</p></li>
+<li><p>This gives the correct adjustment to make weight independent of height (rather than an approximation of weight for height that is often used i.e. body mass index where b=2). So use derived b to calculate weight/height**b for each individual (**=to the power of).</p></li>
+<li><p>Relative weight is then a standardised value expressed in terms of a percentage of expected weight for height (observed weight for height/expected weight for height) Use following formula for realtive weight of each individual:</p></li>
+</ol>
+<p>RND{100*[(weight/(height**b))/(median weight/(median height**b))]}</p>
+<p>This is simply the measures weight for height for the individual divided by the median weight for height, multiplied by 100% and then rounded up (RND).</p>
+<p>Note: I have not derived median (expected heights) for age in months, but the other relative weights may have done this.</p>

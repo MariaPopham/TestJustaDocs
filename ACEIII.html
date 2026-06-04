@@ -1,0 +1,113 @@
+<p><strong><u>ACE-III Data at 69y</u></strong> (March 2017 AM)</p>
+<p>This document details the Addenbrooke’s Cognition Examination (ACE) variables cleaned from the 2015 Home Visit Schedule (HV) ACE section and the supplementary Paper Test (PT). These questions asked survey members about any memory difficulties they had, and if they were willing to undertake the ACE test, which consists of a variety of cognitive questions and tasks, and the outcome of the ACE test. The ACE output encompasses two summary scores (for the full ACE, and a subset of questions known as the miniace) and section scores for each of the five ACE sections (attention, memory, fluency, language and visuospatial).</p>
+<p>The gating and supplementary question data were collected via the CAPI, or on paper if the ipad CAPI was not available. The majority of the ACE question data were also collected via ipads, however there was no paper backup if the ipads were not working. These data were all collated by MDG. Several of the ACE tasks were carried out on the PT – a separate, paper questionnaire completed during the nurse visit. These test results were coded in-house by LHA staff, then entered by Abacus.</p>
+<p>The PT was cleaned as a separate entity and these parts of the ACE score were cleaned and derived by AM prior to merging with the bulk of the ACE section data and subsequent cleaning.</p>
+<p>This section comprises 12 variables.</p>
+<p>The aim of the cleaning process was to investigate and clean instances where the responses were unusual, blank, out of range, or didn’t agree with the gating, and to merge the relevant PT and HV data together and cross-clean.</p>
+<p><strong><u>Variable List</u></strong></p>
+<table>
+<thead>
+<tr class="header">
+<th><strong>Cleaned variable</strong></th>
+<th><strong>Variable description</strong></th>
+<th><strong>Raw variable</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>MEMDIFF15x</td>
+<td>Do you feel you have more difficulties with memory than other people of a similar age?</td>
+<td>MEMDIFF15</td>
+</tr>
+<tr class="even">
+<td>DOCDIFF15x</td>
+<td>Would you ask a doctor about your memory difficulties?</td>
+<td>DOCDIFF15</td>
+</tr>
+<tr class="odd">
+<td>ACE15x</td>
+<td>Would you be willing to carry out a short (ACE) test using the ipad?</td>
+<td>ACE15</td>
+</tr>
+<tr class="even">
+<td>ACER15x</td>
+<td>Reason why participant is unable/unwilling to do the ACE test</td>
+<td>ACER15</td>
+</tr>
+<tr class="odd">
+<td>ACESCRAT15x</td>
+<td>ACE test score for attention task</td>
+<td>ACESCRAT15</td>
+</tr>
+<tr class="even">
+<td>ACESCRMM15x</td>
+<td>ACE test score for memory task</td>
+<td>ACESCRMM15</td>
+</tr>
+<tr class="odd">
+<td>ACEFLU15x</td>
+<td>ACE III fluency section - total score (from paper test - use this one)</td>
+<td>ACEFLU15</td>
+</tr>
+<tr class="even">
+<td>ACELANGTOT15x</td>
+<td>ACE III language section - total score - corrected</td>
+<td>ACELANGTOT15</td>
+</tr>
+<tr class="odd">
+<td>ACEVISIOTOT15x</td>
+<td>ACE III visuospatial section - total score - corrected</td>
+<td>ACEVISIOTOT15</td>
+</tr>
+<tr class="even">
+<td>ACETOTFIN15x</td>
+<td>ACE III total score, correct with input from ipad and paper test</td>
+<td>ACETOTFIN15</td>
+</tr>
+<tr class="odd">
+<td>MINIACE15x</td>
+<td>Mini-ACE score</td>
+<td>MINIACE15</td>
+</tr>
+<tr class="even">
+<td>ACEDON15x</td>
+<td>Was the ACE III test fully completed?</td>
+<td>ACEDON15</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Cleaning Process</strong></p>
+<p>The Addenbrooke’s Cognitive Examination-III (ACE-III) is a screening test used to assess cognitive performance, and focuses on five cognitive domains:</p>
+<ul>
+<li><p>Attention (data from HV)</p></li>
+<li><p>Memory (HV)</p></li>
+<li><p>Verbal fluency (PT)</p></li>
+<li><p>Language (HV &amp; PT)</p></li>
+<li><p>Visuospatial abilities (HV &amp; PT)</p></li>
+</ul>
+<p>Scores for each domain provide a cognitive profile, which are added together to provide a total ACE score out of 100 with higher scores indicating better cognitive functioning.</p>
+<p>The Miniace is a subset of the ACE-III, consisting of parts of the attention, memory and fluency domains, and is scored out of 30.</p>
+<p>The ACE-III section is unlike most of the 2015 data collected because it has two sources, the HV and the PT, and the PT contains questions for other cognitive tests as well as the ACE III test. As stated above, the PT was cleaned separately, but as the ‘scores’ for the PT ACE questions had been coded in-house they did not need cleaning unless obvious errors were noted.</p>
+<p>Also, not everybody who completed a HV had also filled in a PT (and vice versa) so there are slight number differences with available data. Issues with the retrieval of some ACE data from the ipads also led to a loss of cases. Fifty-five people only completed a Postal Home Visit (pHV) which did not include ACE questions.</p>
+<p>In total, there was very little actual cleaning needed for the ACE data – as the section scores were evaluated by the ipad software and exported they did not need cleaning in themselves. The majority of the effort came in merging the various ipad data batches with the PT data, ensuring the correct input scores came from the correct sources for the language and visuospatial domains (which use data from both HV and PT), and deriving summary scores.</p>
+<p>In terms of the cleaning, the first action was to manually add in the details of the final few study members to the combined input dataset. A few other people who had split PTs, filled in on multiple occasions, also had updated data added.</p>
+<p>The section scores from the ipads were checked one by one, with the information from the PT being added in where necessary to create corrected section totals. Total ACE-III and miniace scores were then derived.</p>
+<p>Finally, the ACE score variables were cleaned with the other HV ACE variables. Six people had an unknown response for the gating variable ACE15x, but then went on to do the test; they were recoded to yes for the gating.</p>
+<p>After the test had been undertaken, the next question asked if the test had been completed successfully. Out of all the people with full scores for each section of the ACE, 10 were recorded as ‘partially completed’ and four more as ‘not completed’. Sometimes the nurse had recorded a comment as to why the ACE was partially or not completed. Other times no reason or a possibly invalid reason was given, e.g. the ipad ACE data may not have synced and transmitted for the nurse but was recovered from the ipad later by MDG. After discussions, it was decided to set the ACE section and total scores for these 14 people (and one other person who had a zero score for fluency) to ‘unknown’ due to unreliable data.</p>
+<p>Two other individuals had disabilities which meant they were unable to undertake the ACE test as well as they would have wished, although they did achieve scores. However, should these issues result in their scores being invalidated, or left to stand? After discussions, their scores were left to stand, with individual future researchers to decide whether to exclude such cases or not depending on their research question.</p>
+<h5 id="myofit46">MyoFit46</h5>
+<p>The ACE test was originally attempted by participants in the 2023 Home visit. For those unable to do the test at the home visit, attempts were made to have them do the test during the Myofit clinic visit. 60 participants were able to do this.</p>
+<p><strong>Cleaning:</strong></p>
+<p>Extracted the ace data from the pdf ACEIII reports.</p>
+<p>Converted the file to a labelled SPSS datasets and matched with original identifier.</p>
+<p>Derived flag variable to identify these 60 questionnaires.</p>
+<p>Also derived the percentages for:</p>
+<ul>
+<li><p>Attention</p></li>
+<li><p>Memory</p></li>
+<li><p>Fluency</p></li>
+<li><p>Language</p></li>
+<li><p>Visuospatial</p></li>
+</ul>
+<p><strong>Variables:</strong></p>
+<p>ace_date_myft total_myft sumry_myft attentionp_myft memoryp_myft fluencyp_myft languagep_myft visspatp_myft attentions_myft memorys_myft fluencys_myft languages_myft visspats_myft orientd_myft orientl_myft registrn_myft attention_myft recall_myft antergde_myft retrogde_myft delayed_myft recogn_myft verbalf_myft semantic_myft comprhn_myft writing_myft verbalr_myft verbalr2_myft naming_myft comprhsn_myft reading_myft infinity_myft cube_myft clock_myft dot_myft fraglet_myft qace_myft</p>

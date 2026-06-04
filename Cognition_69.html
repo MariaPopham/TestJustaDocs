@@ -1,0 +1,228 @@
+<p><strong><u>Cognition Data at 69y</u></strong> (December 2016 AM)</p>
+<p>This document details the cognition variables cleaned from the 2015 Home Visit Schedule (HV) ‘cognitive’ section. These questions asked survey members if they were willing to perform three cognitive tests (verbal memory, visual search and finger tapping) and the results if so.</p>
+<p>The gating and supplementary question data, as well as the finger tapping test results, were collected via the CAPI, or on paper if the ipad CAPI was not available, and collated by MDG. The actual verbal memory and visual search tests were carried out on a Paper Test (PT) – a separate, paper questionnaire completed during the nurse visit. These test results were coded in-house by LHA staff, then entered by Abacus.</p>
+<p>The PT was cleaned as a separate entity and the total verbal memory score and visual search speed variables were derived by AM prior to merging with the main HV section and this cleaning.</p>
+<p>This section comprises 38 variables.</p>
+<p>The aim of the cleaning process was to investigate and clean instances where the responses were unusual, blank, or multiples, or didn’t agree with the gating, and to merge the relevant PT and HV data together and cross-clean.</p>
+<p><strong><u>Variable List</u></strong></p>
+<table>
+<thead>
+<tr class="header">
+<th><strong>Cleaned variable</strong></th>
+<th><strong>Variable description</strong></th>
+<th><strong>Raw variable</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>INTDPP15x</td>
+<td>Home visit 2015 - paper test - day completed</td>
+<td>INTDPP15</td>
+</tr>
+<tr class="even">
+<td>INTMPP15x</td>
+<td>Home visit 2015 - paper test - month completed</td>
+<td>INTMPP15</td>
+</tr>
+<tr class="odd">
+<td>INTYPP15x</td>
+<td>Home visit 2015 - paper test - year completed</td>
+<td>INTYPP15</td>
+</tr>
+<tr class="even">
+<td>WLREF15x</td>
+<td>Are you willing to do the word list memory test?</td>
+<td>WLREF15</td>
+</tr>
+<tr class="odd">
+<td>WLREFR15x</td>
+<td>First reason why unable or unwilling to undertake the verbal memory test</td>
+<td>WLREFR15</td>
+</tr>
+<tr class="even">
+<td>WLREFR215x</td>
+<td>Second reason why unable or unwilling to undertake the verbal memory test</td>
+<td>WLREFR215</td>
+</tr>
+<tr class="odd">
+<td>WLDONE15x</td>
+<td>Whether the word list trials were completed or not</td>
+<td>WLDONE15</td>
+</tr>
+<tr class="even">
+<td>WLIST15x</td>
+<td>Word list used for memory test</td>
+<td>WLIST15</td>
+</tr>
+<tr class="odd">
+<td>WLT115x</td>
+<td>Number of correct words recalled on first trial</td>
+<td>WLT115</td>
+</tr>
+<tr class="even">
+<td>WLE115x</td>
+<td>Number of intrusions on first trial</td>
+<td>WLE115</td>
+</tr>
+<tr class="odd">
+<td>WLT215x</td>
+<td>Number of correct words recalled on second trial</td>
+<td>WLT215</td>
+</tr>
+<tr class="even">
+<td>WLE215x</td>
+<td>Number of intrusions on second trial</td>
+<td>WLE215</td>
+</tr>
+<tr class="odd">
+<td>WLT315x</td>
+<td>Number of correct words recalled on third trial</td>
+<td>WLT315</td>
+</tr>
+<tr class="even">
+<td>WLE315x</td>
+<td>Number of intrusions on third trial</td>
+<td>WLE315</td>
+</tr>
+<tr class="odd">
+<td>WLT15x</td>
+<td>Sum of three word list memory tests</td>
+<td>WLT15</td>
+</tr>
+<tr class="even">
+<td>VSDONE15x</td>
+<td>Are you willing to do the visual search (letter cancellation) test?</td>
+<td>VSDONE15</td>
+</tr>
+<tr class="odd">
+<td>VSDONER15x</td>
+<td>First reason why unable or unwilling to undertake the visual search test</td>
+<td>VSDONER15</td>
+</tr>
+<tr class="even">
+<td>VSDONER215x</td>
+<td>Second reason why unable or unwilling to undertake the visual search test</td>
+<td>VSDONER215</td>
+</tr>
+<tr class="odd">
+<td>VSRW15x</td>
+<td>Visual search - row of final crossed out target letter</td>
+<td>VSRW15</td>
+</tr>
+<tr class="even">
+<td>VSRWN15x</td>
+<td>Visual search - row of final crossed out target letter (numeric)</td>
+<td>VSRWN15</td>
+</tr>
+<tr class="odd">
+<td>VSCL15x</td>
+<td>Visual search - column position of final crossed out target letter</td>
+<td>VSCL15</td>
+</tr>
+<tr class="even">
+<td>VSP15x</td>
+<td>Visual search speed 2015, based on last correct target letter hit - comparable to previous years</td>
+<td>VSP15</td>
+</tr>
+<tr class="odd">
+<td>VSCFLAG15x</td>
+<td>Visual search - was the last target letter crossed out the same as the final letter searched?</td>
+<td>VSCFLAG15</td>
+</tr>
+<tr class="even">
+<td>VSRWTOT15x</td>
+<td>Visual search - row reached at time limit (last mark)</td>
+<td>VSRWTOT15</td>
+</tr>
+<tr class="odd">
+<td>VSRWNTOT15x</td>
+<td>Visual search - row reached at time limit (last mark) (numeric)</td>
+<td>VSRWNTOT15</td>
+</tr>
+<tr class="even">
+<td>VSCLTOT15x</td>
+<td>Visual search - column reached at time limit</td>
+<td>VSCLTOT15</td>
+</tr>
+<tr class="odd">
+<td>VSHTTOT15x</td>
+<td>Visual search - number of targets hit</td>
+<td>VSHTTOT15</td>
+</tr>
+<tr class="even">
+<td>VSMSTOT15x</td>
+<td>Visual search - number of targets missed</td>
+<td>VSMSTOT15</td>
+</tr>
+<tr class="odd">
+<td>VSERTOT15x</td>
+<td>Visual search - number of non-targets hit</td>
+<td>VSERTOT15</td>
+</tr>
+<tr class="even">
+<td>VSPTOT15x</td>
+<td>Visual search speed 2015, based on total letters searched - N.B. not directly comparable to 53 &amp; 60-64</td>
+<td>VSPTOT15</td>
+</tr>
+<tr class="odd">
+<td>RVSA15x</td>
+<td>Whether the visual letter search was attempted or not</td>
+<td>RVSA15</td>
+</tr>
+<tr class="even">
+<td>SEET15x</td>
+<td>Whether had visual difficulty during visual search testing?</td>
+<td>SEET15</td>
+</tr>
+<tr class="odd">
+<td>HET15x</td>
+<td>Whether had hearing difficulty during visual search testing?</td>
+<td>HET15</td>
+</tr>
+<tr class="even">
+<td>TAP15x</td>
+<td>Are you willing to do the finger tapping test?</td>
+<td>TAP15</td>
+</tr>
+<tr class="odd">
+<td>TAPR15x</td>
+<td>First reason why unable or unwilling to undertake the finger tapping test</td>
+<td>TAPR15</td>
+</tr>
+<tr class="even">
+<td>TAPR215x</td>
+<td>Second reason why unable or unwilling to undertake the finger tapping test</td>
+<td>TAPR215</td>
+</tr>
+<tr class="odd">
+<td>TAPRF15x</td>
+<td>Number of taps using right hand</td>
+<td>TAPRF15</td>
+</tr>
+<tr class="even">
+<td>TAPLF15x</td>
+<td>Number of taps using left hand</td>
+<td>TAPLF15</td>
+</tr>
+</tbody>
+</table>
+<p>Please note that the raw variables are not saved in the same file as the cleaned ones. The raw variables can be found in the source datasets.</p>
+<p><strong>Cleaning Process</strong></p>
+<p>The cognition section is unlike most of the 2015 data collected because it has two sources, the HV and the PT, and the PT also contains questions from the ACE III test as well as the cognitive tests mentioned here. As stated above, the PT was cleaned separately, but as the ‘scores’ for the verbal memory (word list) and visual (letter) search tests had been coded in-house they did not need cleaning unless obvious errors were noted. Also, not everybody who had completed a HV had also filled in a PT (and vice versa) so there are slight number differences with available data. Fifty-five people only completed a Postal Home Visit (pHV) so they are recorded as a separate category for the HV-origin variables, but not for the PT-based ones.</p>
+<p>The verbal memory tests consisted of the participant being shown a series of 15 words, one at a time, and then writing down as many as they could remember. This process was repeated twice more, for a total of three tests each scored out of 15, with one point given for each correct word they recalled and wrote down.</p>
+<p>The visual search test involved the participant being given a ‘word search’ page consisting of single letters evenly spaced, and asked to look over the page systematically row by row from the top, crossing out any ‘P’ or ‘W’ letters (a ‘hit’) they came across. They had one minute to do this, and were also asked to mark the final letter they searched, whether it was a ‘hit’ letter or not. Data on the final row and column they searched, the number of hits, misses and incorrect hits were collected.</p>
+<p>The derivation of the ‘summary’ verbal memory and visual search variables was done at the same time as the PT cleaning, namely:</p>
+<p>Verbal memory – a straight summing of the three scores in word list tests 1,2 and 3 (max. 45)</p>
+<p>Visual Search – the ‘speed’ of the search i.e. how many letters they covered in the minute they had available</p>
+<p>These summary cognitive measures have a long history in the NSHD, having also been collected at ages 43, 53 and 60-64 (although not always with an identical method). However, the visual search variables were different here, in that in previous sweeps only the details of the final hit letter were recorded, but here the final hit and final letter searched were noted.</p>
+<p>The finger tapping test involved the participants tapping a machine lever as many times as possible in ten seconds, once with each index finger.</p>
+<p>In terms of this cleaning, the first action was to manually add in the details of the final study member to the combined input dataset. A few other people who had split PTs, filled in on multiple occasions, also had updated data added.</p>
+<p>For the verbal memory section, five people were recorded as unknown for the gating variable but then completed the section; the gating was recoded to yes.</p>
+<p>Twenty-four people said yes to the gating but have an unknown summary score, they had one or more missing word list scores so the data were left as is.</p>
+<p>Two people stated that fewer than three word list trials were completed, but have an overall score. One did actually complete all three tests, and the other didn’t, so the summary score / number of trials variable was amended as needed.</p>
+<p>Four people had all three trials attempted but no total score, the ‘number of trials’ variable had been incorrectly coded so this was recoded.</p>
+<p>For the visual search section, three people were recorded as unknown for the gating variable but then completed the section; the gating was recoded to yes.</p>
+<p>One person said yes they would do the test, then gave a 'reason' why not. The reason was added in error, so was altered to ‘not applicable’.</p>
+<p>Another participant says 'not attempted' but still has a speed, so the not attempted was amended.</p>
+<p>Two other people who said yes to the gating didn’t attempt the test, their PTs were blank so this part was correctly recorded and the gating was amended.</p>
+<p>For the finger tapping tests, there were three (right hand) or four (left) people who said no to the gating but still had a number recorded, the gating was amended to yes.</p>
